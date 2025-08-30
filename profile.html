@@ -1,0 +1,45 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><h1>My Profile</h1></header>
+<div class="card">
+  <p><b>Name:</b> {{ player.name }}</p>
+  <p><b>Phone:</b> {{ player.phone }}</p>
+  <p><b>Email:</b> {{ player.email or '-' }}</p>
+  <p><b>Coins:</b> {{ player.coins }}</p>
+</div>
+
+<h3>My Payments</h3>
+<table>
+  <tr><th>Method</th><th>Amount</th><th>Expected Coins</th><th>Status</th><th>Created</th></tr>
+  {% for x in payments %}
+  <tr>
+    <td>{{ x.method }}</td>
+    <td>{{ x.amount_pkr }}</td>
+    <td>{{ x.expected_coins }}</td>
+    <td>{{ x.status }}</td>
+    <td>{{ x.created }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>My Registrations</h3>
+<table>
+  <tr><th>Tournament</th><th>Status</th><th>Room</th><th>Created</th></tr>
+  {% for r in regs %}
+  <tr>
+    <td>{{ r.tournament_title }}</td>
+    <td>{{ r.status }}</td>
+    <td>{% if r.room_id %}<code>{{ r.room_id }}</code>{% else %}-{% endif %}</td>
+    <td>{{ r.created }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</body>
+</html>

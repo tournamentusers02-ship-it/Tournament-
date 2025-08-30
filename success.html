@@ -1,0 +1,34 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Payment Submitted</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    let remaining = {{ remaining|int }};
+    function tick(){
+      if(remaining <= 0){ document.getElementById('count').innerText = "Awaiting admin approval"; return; }
+      const h = Math.floor(remaining/3600);
+      const m = Math.floor((remaining%3600)/60);
+      const s = remaining%60;
+      document.getElementById('count').innerText = h+"h "+m+"m "+s+"s";
+      remaining--;
+      setTimeout(tick, 1000);
+    }
+    window.onload = tick;
+  </script>
+</head>
+<body>
+<header><h1>Payment Submitted</h1></header>
+<div class="card">
+  <p><b>Status:</b> {{ p.status|upper }}</p>
+  <p><b>Method:</b> {{ p.method }} | <b>Amount:</b> {{ p.amount_pkr }} PKR → Expected Coins: {{ p.expected_coins }}</p>
+  <p><b>Phone:</b> {{ p.phone }} | <b>Name:</b> {{ p.name }}</p>
+  <p><b>Approval window:</b> {{ p.expires_at }}</p>
+  <p class="note">Time remaining for manual approval: <span id="count"></span></p>
+  <p>Payment Numbers — Easypaisa: <b>{{ pay_numbers.easypaisa }}</b>, JazzCash: <b>{{ pay_numbers.jazzcash }}</b>, UPaisa: <b>{{ pay_numbers.upaisa }}</b></p>
+</div>
+<p><a class="btn" href="{{ url_for('profile') }}">Go to My Profile</a></p>
+</body>
+</html>

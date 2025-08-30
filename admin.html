@@ -1,0 +1,61 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Admin Dashboard</h1>
+  <nav><a href="{{ url_for('logout') }}">Logout</a></nav>
+</header>
+
+<section>
+  <h2>Pending Payments</h2>
+  <table>
+    <tr><th>Name</th><th>Phone</th><th>Method</th><th>Amount</th><th>Expected Coins</th><th>Actions</th></tr>
+    {% for p in payments %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.phone }}</td>
+      <td>{{ p.method }}</td>
+      <td>{{ p.amount_pkr }}</td>
+      <td>{{ p.expected_coins }}</td>
+      <td>
+        <form style="display:inline" method="post" action="{{ url_for('approve_payment', pid=p.id) }}">
+          <button class="btn" type="submit">Approve</button>
+        </form>
+        <form style="display:inline" method="post" action="{{ url_for('reject_payment', pid=p.id) }}">
+          <button class="btn danger" type="submit">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section>
+  <h2>Registrations – Set Room ID</h2>
+  <table>
+    <tr><th>Tournament</th><th>Player</th><th>Phone</th><th>Status</th><th>Room</th><th>Action</th></tr>
+    {% for r in regs %}
+    <tr>
+      <td>{{ r.tournament_title }}</td>
+      <td>{{ r.player_name }}</td>
+      <td>{{ r.phone }}</td>
+      <td>{{ r.status }}</td>
+      <td>{% if r.room_id %}<code>{{ r.room_id }}</code>{% else %}-{% endif %}</td>
+      <td>
+        <form method="post" action="{{ url_for('set_room', rid=r.id) }}">
+          <input name="room_id" placeholder="Room ID" value="{{ r.room_id or '' }}">
+          <button class="btn" type="submit">Save</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+</body>
+</html>

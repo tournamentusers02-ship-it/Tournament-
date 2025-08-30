@@ -1,0 +1,22 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Room ID</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><h1>Room ID</h1></header>
+<div class="card">
+  <p><b>Tournament:</b> {{ reg.tournament_title }}</p>
+  <p><b>Status:</b> {{ reg.status }}</p>
+  {% if reg.room_id %}
+    <p class="ok">Room ID: <code>{{ reg.room_id }}</code></p>
+  {% else %}
+    <p class="note">Room ID not available yet. Please check back later.</p>
+  {% endif %}
+</div>
+<p><a href="{{ url_for('profile') }}">Back to Profile</a></p>
+</body>
+</html>

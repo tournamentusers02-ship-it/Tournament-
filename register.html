@@ -1,0 +1,20 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Register – {{ tour.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><h1>Register: {{ tour.title }}</h1></header>
+<form method="post" class="form">
+  <label>Name*<input name="name" required></label>
+  <label>Game ID*<input name="game_id" required></label>
+  <label>Phone (WhatsApp)*<input name="phone" required></label>
+  <label>Email (optional)<input name="email" type="email"></label>
+  <button class="btn" type="submit">Register ({{ tour.entry_coins }} coins)</button>
+</form>
+<p class="note">Don’t have enough coins? <a href="{{ url_for('buy_coins') }}">Buy Coins</a></p>
+</body>
+</html>
